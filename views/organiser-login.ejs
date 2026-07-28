@@ -1,0 +1,59 @@
+<!-- organiser-login.ejs -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Organiser Login</title>
+  <link rel="stylesheet" href="/main.css">
+</head>
+<body class="<%= locals.theme || 'light-mode' %>">
+  <div class="container">
+    <h1>Organiser Login</h1>
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <form action="/organiser/login" method="POST" class="form">
+      <div class="form-group">
+        <label>Username</label>
+        <input name="username" required>
+      <div class="form-group" style="position: relative;">
+        <label>Password</label>
+        <input type="password" id="password" name="password" required>
+        <button 
+            type="button"
+            id="togglePassword"
+            style="position: absolute; right: 10px; top: 36px; background: none; border: none; cursor: pointer;"
+            aria-label="Toggle password visibility"
+        >
+            <img id="eyeIcon" src="/icons/eye-closed.png" alt="Show password" width="20">
+        </button>
+        </div>
+        <script>
+        const toggleBtn = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+        const eyeIcon = document.getElementById("eyeIcon");
+
+        toggleBtn.addEventListener("mousedown", () => {
+            passwordInput.type = "text";
+            eyeIcon.src = "/icons/eye-open.png";
+        });
+
+        toggleBtn.addEventListener("mouseup", () => {
+            passwordInput.type = "password";
+            eyeIcon.src = "/icons/eye-closed.png";
+        });
+
+        toggleBtn.addEventListener("mouseleave", () => {
+            passwordInput.type = "password";
+            eyeIcon.src = "/icons/eye-closed.png";
+        });
+        </script>
+
+      <button class="btn btn-primary" type="submit">Login</button>
+    </form>
+    <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px;">
+  <a href="/" class="btn btn-link">← Back to Main</a>
+    </div>
+  </div>
+</body>
+</html>

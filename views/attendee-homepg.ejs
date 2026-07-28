@@ -1,0 +1,49 @@
+<!-- attendee-homepg.ejs -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendee Home Page</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body class="<%= locals.theme || 'light-mode' %>">
+    <div class="container">
+        <h1>Attendee Home Page</h1>
+        
+        <div class="site-info">
+            <h2><%= settings.site_name %></h2>
+            <p><%= settings.site_description %></p>
+        </div>
+        
+        <h3>Upcoming Events</h3>
+        <% if (events.length === 0) { %>
+            <p>No events available at this time.</p>
+        <% } else { %>
+            <div class="events-list">
+                <% for (let i = 0; i < events.length; i++) { 
+                    const soldOut = events[i].full_remaining <= 0 && events[i].concession_remaining <= 0;
+                %>
+                    <div class="event-item">
+                        <h4>
+                            <% if (!soldOut) { %>
+                                <a href="/attendee/event/<%= events[i].event_id %>"><%= events[i].title %></a>
+                            <% } else { %>
+                                <span class="sold-out-title"><%= events[i].title %></span>
+                            <% } %>
+                        </h4>
+                        <p><strong>Date:</strong> <%= events[i].event_date %></p>
+                        <p><%= events[i].description %></p>
+
+                        <% if (soldOut) { %>
+                            <p class="soldout-banner">SOLD OUT</p>
+                        <% } %>
+                    </div>
+                <% } %>
+            </div>
+        <% } %>
+        
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px;">
+  <a href="/" class="btn btn-link">← Back to Main</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!-- site-settings.ejs -->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Site Settings</title>
+  <link rel="stylesheet" href="/main.css">
+  
+</head>
+<body class="<%= locals.theme || 'light-mode' %>">
+</a>
+
+  <div class="container">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+      <a href="/organiser/logout" class="btn btn-danger btn-small">Logout</a>
+      <form action="/toggle-theme" method="get">
+        <button type="submit" class="btn btn-secondary btn-small">
+          <%= theme === 'dark-mode' ? '☀ Light Mode' : '🌙 Dark Mode' %>
+        </button>
+      </form>
+    </div>
+
+    <h1>⚙ Site Settings</h1>
+    <form action="/organiser/settings" method="POST">
+      <div class="form-group">
+        <label for="site_name">Site Name:</label>
+        <input type="text" id="site_name" name="site_name" value="<%= settings.site_name %>" required>
+      </div>
+
+      <div class="form-group">
+        <label for="site_description">Site Description:</label>
+        <textarea id="site_description" name="site_description" required><%= settings.site_description %></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Update Settings</button>
+    </form>
+
+    <a href="/organiser" class="back-link">← Back to Organiser Home</a>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('modeToggle');
+    const body = document.body;
+
+    toggleBtn.addEventListener('click', () => {
+      const dark = body.classList.toggle('dark-mode');
+      body.classList.toggle('light-mode', !dark);
+      toggleBtn.textContent = dark ? '☀ Light Mode' : '🌙 Dark Mode';
+    });
+  </script>
+</body>
+</html>

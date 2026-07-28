@@ -1,0 +1,71 @@
+<!-- views/attendance-details.ejs -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= event.title %> – Attendance Details</title>
+    <link rel="stylesheet" href="/main.css" />
+  </head>
+  <body class="<%= locals.theme || 'light-mode' %>">
+    <div class="container">
+      <h1>Attendance Details</h1>
+
+      <div class="site-info">
+        <h2><%= event.title %></h2>
+        <p><%= event.description %></p>
+        <p><strong>Date:</strong> <%= event.event_date %></p>
+      </div>
+
+      <h3>Bookings</h3>
+      <% if (bookings.length === 0) { %>
+      <p>No bookings for this event yet.</p>
+      <% } else { %>
+      <table class="events-table">
+        <thead>
+          <tr>
+            <th>Attendee Name</th>
+            <th>Full Price Tickets</th>
+            <th>Concession Tickets</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% bookings.forEach(booking => { %>
+          <tr>
+            <td>
+              <a
+                href="/organiser/booking/<%= booking.booking_id %>"
+                class="btn-link"
+              >
+                <%= booking.attendee_name %>
+              </a>
+            </td>
+            <td><%= booking.full_price_tickets %></td>
+            <td><%= booking.concession_tickets %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+
+      <div
+        class="navigation"
+        style="
+          margin-top: 20px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+        "
+      >
+        <a
+          href="/organiser/download-pdf/<%= event.event_id %>"
+          class="btn btn-secondary"
+          style="margin-bottom: 12px"
+        >
+          Download manifest as PDF
+        </a>
+        <a href="/organiser" class="btn btn-link">
+          ← Back to Organiser Dashboard
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!-- booking-success.ejs -->
+<!-- attendee view -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Booking Confirmed - <%= event.title %></title>
+    <link rel="stylesheet" href="/main.css" />
+  </head>
+  <body class="<%= locals.theme || 'light-mode' %>">
+    <div
+      class="container"
+      style="
+        max-width: 600px;
+        padding: 40px;
+        border: 1px dashed #ccc;
+        border-radius: 12px;
+        background-color: #fafafa;
+        margin-top: 40px;
+      "
+    >
+      <h2 style="text-align: center">Booking Confirmation</h2>
+
+      <p><strong>Event:</strong> <%= event.title %></p>
+      <p><strong>Date:</strong> <%= event.event_date %></p>
+      <p><strong>Description:</strong> <%= event.description %></p>
+
+      <hr />
+
+      <p><strong>Attendee:</strong> <%= attendee %></p>
+      <p><strong>Full Price Tickets:</strong> <%= full %></p>
+      <p><strong>Concession Tickets:</strong> <%= concession %></p>
+
+      <% const fullTotal = full * event.full_price_cost; const concessionTotal =
+      concession * event.concession_cost; const totalCost = fullTotal +
+      concessionTotal; %>
+
+      <p><strong>Total Cost:</strong> $<%= totalCost.toFixed(2) %></p>
+
+      <hr />
+
+      <p style="font-style: italic; text-align: center; color: #555">
+        Thank you for your booking!
+      </p>
+
+      <div style="text-align: center; margin-top: 10px">
+        <a
+          href="/attendee/download-ticket/<%= event.event_id %>?attendee=<%= encodeURIComponent(attendee) %>&full=<%= full %>&concession=<%= concession %>"
+          class="btn btn-primary"
+        >
+          🎫 Save Ticket as PDF
+        </a>
+      </div>
+
+      <div style="text-align: center; margin-top: 20px">
+        <a href="/attendee" class="btn btn-secondary">← Back to Events</a>
+      </div>
+    </div>
+  </body>
+</html>

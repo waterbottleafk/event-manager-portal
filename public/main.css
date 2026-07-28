@@ -1,0 +1,385 @@
+:root {
+    --bg: #fdfdfd;
+    --card-bg: #ffffff;
+    --accent: #ff6f61;
+    --text-dark: #2e2e2e;
+    --text-light: #757575;
+    --border: #e0e0e0;
+    --radius: 14px;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --transition: 0.25s ease;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    background-color: var(--bg);
+    color: var(--text-dark);
+}
+
+/* Containers */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+p {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    color: #fff;
+    background-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(255, 111, 97, 0.3);
+}
+
+.btn:hover {
+    background-color: #ff5b4f;
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-link {
+    background: none !important;
+    color: var(--accent);
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    font-weight: 500;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.btn-link:hover {
+    color: #ff5b4f;
+    text-decoration: underline;
+    background: none !important;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+}
+
+/* Forms */
+.form {
+    max-width: 600px;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* Alerts */
+.alert {
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: var(--radius);
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Tables */
+.events-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+.events-table th, .events-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.events-table th {
+    background-color: #f5f5f5;
+    font-weight: 600;
+}
+
+/* Card Layouts */
+.events-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.event-item {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+.event-item:hover {
+    transform: translateY(-5px);
+}
+
+.event-item h4 {
+    margin-top: 0;
+    color: var(--text-dark);
+}
+.event-item a {
+    color: var(--accent);
+    text-decoration: none;
+}
+.event-item a:hover {
+    text-decoration: underline;
+}
+
+/* Info Blocks */
+.site-info, .ticket-info {
+    background-color: #fafafa;
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin-bottom: 25px;
+}
+
+/* Homepage */
+.home-landing {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(to bottom right, #fff 30%, #fdf1f0 100%);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.home-landing h1 {
+    font-size: 3rem;
+    color: var(--text-dark);
+}
+.home-landing .tagline {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin: 20px 0 40px;
+}
+.home-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: none;
+  background-color: #444;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-toggle:hover {
+  background-color: #666;
+}
+
+.site-settings-form {
+  max-width: 600px;
+  margin: 80px auto;
+  padding: 30px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+body.dark-mode .site-settings-form {
+  background-color: #1e1e1e;
+}
+
+.site-settings-form .form-group {
+  margin-bottom: 20px;
+}
+
+.site-settings-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.site-settings-form input[type="text"],
+.site-settings-form textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.site-settings-form textarea {
+  height: 100px;
+  resize: vertical;
+}
+
+.btn-submit {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  background-color: #0056b3;
+}
+
+.back-link {
+  margin-top: 20px;
+  display: inline-block;
+  color: #007bff;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.event-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.soldout-banner {
+  position: absolute;
+  top: 20px;
+  left: -40px;
+  width: 200%;
+  text-align: center;
+  background: crimson;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  transform: rotate(-45deg);
+  padding: 8px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.sold-out-title {
+    color: #aaa;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* dark mode styles */
+body.dark-mode {
+  background-color: #181a1b;
+  color: #e2e2e2;
+}
+
+body.dark-mode .container {
+  background-color: #242526;
+  border: 1px solid #3a3b3c;
+  color: #e2e2e2;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #f0f0f0;
+}
+
+body.dark-mode .site-info,
+body.dark-mode .ticket-info {
+  background-color: #2c2e2f;
+  border: 1px solid #444;
+}
+
+body.dark-mode .btn {
+  background-color: #3a7bd5;
+  box-shadow: 0 4px 12px rgba(58, 123, 213, 0.3);
+}
+
+body.dark-mode .btn:hover {
+  background-color: #2e6ac1;
+}
+
+body.dark-mode .btn-secondary {
+  background-color: #5a5f63;
+}
+
+body.dark-mode .btn-danger {
+  background-color: #d65f5f;
+}
+
+body.dark-mode .btn-link {
+  color: #80aaff;
+}
+
+body.dark-mode .btn-link:hover {
+  color: #a3c0ff;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #2d2f30;
+  border: 1px solid #555;
+  color: #eee;
+}
+
+body.dark-mode .events-table th {
+  background-color: #333;
+  color: #ddd;
+}
+
+body.dark-mode .events-table td {
+  border-color: #444;
+}

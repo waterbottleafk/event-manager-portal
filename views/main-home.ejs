@@ -1,0 +1,21 @@
+<!-- main-home.ejs -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Event Manager</title>
+    <link rel="stylesheet" href="/main.css" />
+  </head>
+  <body class="<%= locals.theme || 'light-mode' %>">
+    <div class="container home-landing">
+      <h1>Welcome to the Event Manager</h1>
+      <p class="tagline">
+        Manage your events, bookings, and site settings with ease.
+      </p>
+      <div class="home-actions">
+        <a href="/organiser" class="btn btn-primary">Organiser Portal</a>
+        <a href="/attendee" class="btn btn-secondary">Attendee View</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,113 @@
+<!-- organiser-home.ejs -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Organiser Home Page</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body class="<%= locals.theme || 'light-mode' %>">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <a href="/organiser/logout" class="btn btn-danger btn-small">Logout</a>
+        </div>
+        <h1>Organiser Home Page</h1>
+        
+        <div class="top-bar" style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="site-info">
+            <h2 style="margin-bottom: 5px;"><%= settings.site_name %></h2>
+            <p style="margin-top: 0; font-size: 0.95rem; color: #666;"><%= settings.site_description %></p>
+            <a href="/organiser/settings" class="btn btn-secondary" style="margin-top: 10px;">⚙ Site Settings</a>
+        </div>
+        </div>
+        
+        <form action="/organiser/new-event" method="POST" style="margin: 20px 0;">
+            <button type="submit" class="btn btn-primary">Create New Event</button>
+        </form>
+        
+        <% if (publishedEvents.length === 0) { %>
+            <p>No published events.</p>
+        <% } else { %>
+            <table class="events-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Created</th>
+                        <th>Published</th>
+                        <th>Full Tickets</th>
+                        <th>Concession Tickets</th>
+                        <th>Bookings</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% publishedEvents.forEach(event => { %>
+                    <tr>
+                        <td><%= event.title %></td>
+                        <td><%= event.event_date %></td>
+                        <td><%= new Date(event.created_date).toLocaleDateString() %></td>
+                        <td><%= new Date(event.published_date).toLocaleDateString() %></td>
+                        <td><%= event.full_price_tickets %></td>
+                        <td><%= event.concession_tickets %></td>
+                        <td>
+                        <a href="/organiser/attendance/<%= event.event_id %>" class="btn btn-link btn-small"><%= event.booking_count %></a>
+                        </td>
+
+                        <td>
+                            <a href="/attendee/event/<%= event.event_id %>" class="btn btn-danger btn-small" target="_blank">Add Attendee</a>
+                            <form action="/organiser/delete/<%= event.event_id %>" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-danger btn-small" onclick="return confirm('Delete this event?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+        
+        <h3>Draft Events</h3>
+        <% if (draftEvents.length === 0) { %>
+            <p>No draft events.</p>
+        <% } else { %>
+            <table class="events-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>Created</th>
+                        <th>Modified</th>
+                        <th>Full Tickets</th>
+                        <th>Concession Tickets</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% draftEvents.forEach(event => { %>
+                    <tr>
+                        <td><%= event.title %></td>
+                        <td><%= event.event_date %></td>
+                        <td><%= new Date(event.created_date).toLocaleDateString() %></td>
+                        <td><%= new Date(event.modified_date).toLocaleDateString() %></td>
+                        <td><%= event.full_price_tickets %></td>
+                        <td><%= event.concession_tickets %></td>
+                        <td>
+                            <a href="/organiser/edit-event/<%= event.event_id %>" class="btn btn-primary btn-small">Edit</a>
+                            <form action="/organiser/publish/<%= event.event_id %>" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-success btn-small">Publish</button>
+                            </form>
+                            <form action="/organiser/delete/<%= event.event_id %>" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-danger btn-small" onclick="return confirm('Delete this event?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+        
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px;">
+        <a href="/" class="btn btn-link">← Back to Main</a>
+    </div>
+</body>
+</html>
