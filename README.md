@@ -2,17 +2,21 @@
 
 ## Setup Instructions
 
-1. **Bootstrap the database**
+1. **Install Dependencies**
+
+   npm install
+   
+2. **Bootstrap the database**
    
    node bootstrap-db.js
 
    ->reset and seed the database with test data.
-
-2. **Start the server**
+   
+3. **Start the server**
    
    node index.js
   
-3. **Access application**
+4. **Access application**
 
    http://localhost:3000/
    
